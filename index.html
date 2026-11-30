@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7f4">
+  <meta name="description" content="FocusFlow: organizá tus tareas y hábitos.">
+  <title>FocusFlow | Organizador personal</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <a href="#" class="brand">
+      <span class="brand-icon">F</span>
+      <span>focus<span class="brand-light">flow</span></span>
+    </a>
+
+    <p class="menu-label">MENÚ PRINCIPAL</p>
+
+    <nav>
+      <button class="nav-link active" data-view="all">▦ Mi espacio</button>
+      <button class="nav-link" data-view="tasks">✓ Mis tareas</button>
+      <button class="nav-link" data-view="habits">↗ Mis hábitos</button>
+      <button class="nav-link" data-view="favorites">☆ Favoritos</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="motivation">
+        <span>✦</span>
+        <strong>Un paso a la vez</strong>
+        <p>La constancia se construye con pequeñas acciones.</p>
+      </div>
+      <small>FOCUSFLOW · 2026</small>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <span class="breadcrumb">MI ESPACIO / <strong id="sectionName">RESUMEN</strong></span>
+      <span class="date-pill" id="todayDate"></span>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <p class="eyebrow" id="welcomeDate"></p>
+        <h1>Hola, ¡vamos paso a paso! <span>✦</span></h1>
+        <p class="subtitle">Organizá tu día y avanzá hacia tus objetivos.</p>
+      </div>
+      <button class="btn-primary" id="addButton">＋ Nuevo elemento</button>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card">
+        <span>Tareas pendientes</span>
+        <strong id="pendingCount">0</strong>
+        <small>Por completar</small>
+      </article>
+      <article class="stat-card">
+        <span>Completadas hoy</span>
+        <strong id="completedCount">0</strong>
+        <small>Tareas finalizadas</small>
+      </article>
+      <article class="stat-card">
+        <span>Hábitos de hoy</span>
+        <strong><span id="habitsDone">0</span><small id="habitsTotal"> / 0</small></strong>
+        <small>Hábitos realizados</small>
+      </article>
+      <article class="stat-card">
+        <span>Progreso diario</span>
+        <strong id="progressPercent">0%</strong>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBar"></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">PLANIFICACIÓN</p>
+          <h2 id="listTitle">Tus actividades</h2>
+          <p class="subtitle" id="listDescription">Todo lo que querés lograr, en un solo lugar.</p>
+        </div>
+      </div>
+
+      <div class="filters">
+        <input type="search" id="searchInput" placeholder="⌕ Buscar actividad...">
+
+        <select id="statusFilter">
+          <option value="all">Todos los estados</option>
+          <option value="pending">Pendientes</option>
+          <option value="completed">Completados</option>
+        </select>
+
+        <select id="categoryFilter">
+          <option value="all">Todas las categorías</option>
+          <option value="Estudio">Estudio</option>
+          <option value="Trabajo">Trabajo</option>
+          <option value="Salud">Salud</option>
+          <option value="Personal">Personal</option>
+        </select>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-kind="all">Todos</button>
+        <button class="tab" data-kind="task">Tareas</button>
+        <button class="tab" data-kind="habit">Hábitos</button>
+      </div>
+
+      <div id="itemList" class="item-list"></div>
+
+      <footer class="panel-footer">
+        <span id="resultCount">0 elementos</span>
+        <span>Guardado automático activado</span>
+      </footer>
+    </section>
+
+    <footer class="page-footer">Hecho para avanzar a tu propio ritmo ✦</footer>
+  </main>
+</div>
+
+<!-- Ventana para crear y editar -->
+<div class="modal-overlay" id="modal" hidden>
+  <section class="modal">
+    <div class="modal-header">
+      <div>
+        <p class="eyebrow">ORGANIZÁ TU TIEMPO</p>
+        <h2 id="modalTitle">Nuevo elemento</h2>
+      </div>
+      <button class="close-button" id="closeModal" aria-label="Cerrar">×</button>
+    </div>
+
+    <form id="itemForm">
+      <input type="hidden" id="itemId">
+
+      <label for="title">Título *</label>
+      <input id="title" type="text" maxlength="80"
+        placeholder="Ej. Estudiar matemática" required>
+
+      <label for="description">Descripción (opcional)</label>
+      <textarea id="description" maxlength="240"
+        placeholder="Agregá algún detalle..."></textarea>
+
+      <div class="form-row">
+        <div>
+          <label for="kind">Tipo</label>
+          <select id="kind">
+            <option value="task">Tarea única</option>
+            <option value="habit">Hábito diario</option>
+          </select>
+        </div>
+        <div>
+          <label for="category">Categoría</label>
+          <select id="category">
+            <option>Estudio</option>
+            <option>Trabajo</option>
+            <option>Salud</option>
+            <option>Personal</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="favorite-label">
+        <input type="checkbox" id="favorite">
+        ☆ Marcar como favorito
+      </label>
